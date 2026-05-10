@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DataConverter | JSON para CSV e CSV para JSON</title>
+    <meta
+      name="description"
+      content="Converta JSON para CSV (Excel) e CSV para JSON de forma rápida, segura e local no navegador."
+    />
+    <link rel="canonical" href="https://jsontocsv.techcodecompany.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DataConverter | JSON ↔ CSV" />
+    <meta
+      property="og:description"
+      content="Conversão local de JSON para CSV e CSV para JSON com foco em privacidade e produtividade."
+    />
+    <meta property="og:url" content="https://jsontocsv.techcodecompany.com/" />
+    <meta property="og:image" content="https://jsontocsv.techcodecompany.com/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DataConverter | JSON ↔ CSV" />
+    <meta name="twitter:description" content="Conversão local de JSON para CSV e CSV para JSON." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6566192641888645"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Pular para conteúdo</a>
+    <div class="bg-glow bg-glow--one"></div>
+    <div class="bg-glow bg-glow--two"></div>
+
+    <main class="app" id="main-content">
+      <header class="hero">
+        <div>
+          <p class="hero__tag">DataConverter</p>
+          <h1>JSON para Excel (CSV) e CSV para JSON</h1>
+          <p class="hero__subtitle">
+            Conversão rápida, local e segura no navegador. Seus dados não saem da sua máquina.
+          </p>
+        </div>
+      </header>
+
+      <section class="ad-slot ad-slot--banner" aria-label="Publicidade">
+        <ins
+          class="adsbygoogle"
+          style="display: block"
+          data-ad-client="ca-pub-6566192641888645"
+          data-ad-slot="5183612327"
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        ></ins>
+      </section>
+
+      <section class="layout-ads-grid">
+        <section class="grid" aria-label="Conversores de dados">
+          <article class="card" aria-labelledby="json-csv-title">
+            <div class="card__header">
+              <h2 id="json-csv-title">JSON → CSV</h2>
+              <p>Cole ou importe JSON e gere CSV compatível com Excel.</p>
+            </div>
+
+            <label class="input-label" for="jsonInput">Entrada JSON</label>
+            <textarea
+              id="jsonInput"
+              placeholder='Exemplo:\n[\n  {"nome": "Ana", "idade": 28, "cidade": "Porto Alegre"},\n  {"nome": "Bruno", "idade": 34, "cidade": "Curitiba"}\n]'
+            ></textarea>
+
+            <div class="toolbar">
+              <label class="file-btn" for="jsonFileInput">Importar .json</label>
+              <input
+                id="jsonFileInput"
+                class="visually-hidden-input"
+                type="file"
+                accept=".json,application/json"
+              />
+              <label class="switch"
+                ><input id="autoJsonConvert" type="checkbox" /><span>Auto-converter</span></label
+              >
+            </div>
+
+            <div class="actions">
+              <button id="jsonToCsvBtn" class="btn btn--primary">Converter para CSV</button>
+              <button id="copyCsvBtn" class="btn btn--ghost" disabled>Copiar CSV</button>
+              <button id="downloadCsvBtn" class="btn btn--ghost" disabled>Baixar CSV</button>
+              <button id="clearJsonBtn" class="btn btn--text">Limpar</button>
+            </div>
+
+            <label class="input-label" for="csvOutput">Saída CSV</label>
+            <textarea
+              id="csvOutput"
+              readonly
+              placeholder="O CSV convertido aparecerá aqui..."
+            ></textarea>
+            <p id="jsonStatus" class="status" aria-live="polite"></p>
+          </article>
+
+          <article class="card" aria-labelledby="csv-json-title">
+            <div class="card__header">
+              <h2 id="csv-json-title">CSV → JSON</h2>
+              <p>Cole ou importe CSV com cabeçalho e converta para JSON estruturado.</p>
+            </div>
+
+            <label class="input-label" for="csvInput">Entrada CSV</label>
+            <textarea
+              id="csvInput"
+              placeholder="Exemplo:\nnome,idade,cidade\nAna,28,Porto Alegre\nBruno,34,Curitiba"
+            ></textarea>
+
+            <div class="toolbar toolbar--split">
+              <div class="toolbar__left">
+                <label class="file-btn" for="csvFileInput">Importar .csv</label>
+                <input
+                  id="csvFileInput"
+                  class="visually-hidden-input"
+                  type="file"
+                  accept=".csv,text/csv"
+                />
+              </div>
+              <div class="toolbar__right">
+                <label class="input-label input-label--inline" for="delimiterSelect"
+                  >Delimitador</label
+                >
+                <select id="delimiterSelect">
+                  <option value="auto">Automático</option>
+                  <option value=",">Vírgula (,)</option>
+                  <option value=";">Ponto e vírgula (;)</option>
+                  <option value="\t">Tab (\t)</option>
+                </select>
+                <label class="switch"
+                  ><input id="autoCsvConvert" type="checkbox" /><span>Auto-converter</span></label
+                >
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="csvToJsonBtn" class="btn btn--primary">Converter para JSON</button>
+              <button id="copyJsonBtn" class="btn btn--ghost" disabled>Copiar JSON</button>
+              <button id="downloadJsonBtn" class="btn btn--ghost" disabled>Baixar JSON</button>
+              <button id="clearCsvBtn" class="btn btn--text">Limpar</button>
+            </div>
+
+            <label class="input-label" for="jsonOutput">Saída JSON</label>
+            <textarea
+              id="jsonOutput"
+              readonly
+              placeholder="O JSON convertido aparecerá aqui..."
+            ></textarea>
+            <p id="csvStatus" class="status" aria-live="polite"></p>
+          </article>
+        </section>
+
+        <aside class="aside-ads" aria-label="Publicidade lateral">
+          <section class="ad-slot ad-slot--vertical">
+            <ins
+              class="adsbygoogle"
+              style="display: block"
+              data-ad-client="ca-pub-6566192641888645"
+              data-ad-slot="8543823128"
+              data-ad-format="auto"
+              data-full-width-responsive="true"
+            ></ins>
+          </section>
+          <section class="ad-slot ad-slot--square">
+            <ins
+              class="adsbygoogle"
+              style="display: block"
+              data-ad-client="ca-pub-6566192641888645"
+              data-ad-slot="9222479973"
+              data-ad-format="auto"
+              data-full-width-responsive="true"
+            ></ins>
+          </section>
+        </aside>
+      </section>
+
+      <footer class="footer">
+        <p>Feito para produtividade: validação, preview, importação e exportação em 1 clique.</p>
+      </footer>
+    </main>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
